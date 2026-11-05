@@ -1,0 +1,16 @@
+backend/.venv/
+backend/.env
+backend/dashboard.db
+backend/instruments.csv
+backend/__pycache__/
+**/__pycache__/
+frontend/node_modules/
+frontend/dist/
+backend.log
+*.tsbuildinfo
+*.log
+.claude/settings.local.json
+backend/*.db-journal
+.env
+.env.*
+!.env.example
