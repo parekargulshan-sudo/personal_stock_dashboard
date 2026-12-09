@@ -3,13 +3,24 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from pydantic_settings import BaseSettings, SettingsConfigDict
+try:
+    from pydantic_settings import BaseSettings, SettingsConfigDict
+    V2 = True
+except ImportError:
+    from pydantic import BaseSettings
+    V2 = False
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=BASE_DIR / ".env", env_file_encoding="utf-8", extra="ignore")
+    if V2:
+        model_config = SettingsConfigDict(env_file=BASE_DIR / ".env", env_file_encoding="utf-8", extra="ignore")
+    else:
+        class Config:
+            env_file = BASE_DIR / ".env"
+            env_file_encoding = "utf-8"
+            extra = "ignore"
 
     # "yahoo" (free, no token, 60 days of 5-min history) or "groww" (needs token)
     data_provider: str = "yahoo"
