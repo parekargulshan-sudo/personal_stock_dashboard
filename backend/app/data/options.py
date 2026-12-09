@@ -7,7 +7,17 @@ from datetime import date, datetime, time
 
 import numpy as np
 import pandas as pd
-from scipy.stats import norm
+# Scalar normal distribution, equivalent to scipy.stats.norm for option pricing.
+class _Normal:
+    @staticmethod
+    def cdf(x):
+        return 0.5 * math.erfc(-x / math.sqrt(2.0))
+
+    @staticmethod
+    def pdf(x):
+        return math.exp(-0.5 * x * x) / math.sqrt(2.0 * math.pi)
+
+norm = _Normal()
 
 from .instruments import instruments
 from .symbols import is_index, normalize
