@@ -9,7 +9,6 @@ chaquopy { defaultConfig {
  pip {
  install 'numpy==1.26.2'
  install 'pandas==2.1.3'
- install 'scipy'
  install 'fastapi==0.115.12'
  install 'pydantic-settings==2.3.4'
  install 'pydantic==2.7.4'
