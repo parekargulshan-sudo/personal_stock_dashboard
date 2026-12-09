@@ -8,6 +8,13 @@ def serve(base, archive):
         z.extractall(root)
     os.chdir(root / "backend")
     sys.path.insert(0, str(root / "backend"))
+    # Compatibility for the original v2-style model calls on Android.
+    import pydantic
+    if not hasattr(pydantic.BaseModel, "model_dump"):
+        pydantic.BaseModel.model_dump = pydantic.BaseModel.dict
+        pydantic.BaseModel.model_dump_json = pydantic.BaseModel.json
+        pydantic.BaseModel.model_copy = pydantic.BaseModel.copy
+        pydantic.BaseModel.model_validate = classmethod(lambda cls, obj: cls.parse_obj(obj))
     from app.main import app
     from fastapi.staticfiles import StaticFiles
     from fastapi.responses import FileResponse
